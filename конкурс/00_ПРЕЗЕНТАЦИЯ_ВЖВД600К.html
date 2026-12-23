@@ -107,10 +107,28 @@
       background: rgba(255,255,255,0.03);
       border: 1px solid rgba(255,255,255,0.08);
       border-radius: 10px;
-      padding: 10px 14px;
-      font-size: 13px;
+      padding: 12px 14px;
+      font-size: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
     }
-    ul.files code { color: var(--gold); font-weight: 700; }
+    ul.files a {
+      color: var(--gold);
+      font-weight: 700;
+      text-decoration: none;
+    }
+    ul.files a:hover { text-decoration: underline; }
+    .months { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .months a {
+      background: rgba(235,198,108,0.12);
+      border: 1px solid rgba(235,198,108,0.3);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 12px;
+    }
   </style>
 </head>
 <body>
@@ -215,17 +233,33 @@ https://docs.google.com/spreadsheets/d/1_d6yIfPvkf6V4dy1rBGWIFzeSiUKTKBnCxpG2ISm
 5. Если кандидат позвонил сам — просто впиши его в следующую пустую строку, скрипт с сайта его не перезапишет.</pre>
     </div>
 
-    <h2>4. Все файлы в папке проекта (/Users/ilyafrolov/Antigravity/SMM_VJVD/конкурс/)</h2>
+    <h2>4. Все материалы проекта (кликай, чтобы открыть или скачать)</h2>
     <ul class="files">
-      <li><code>00_Афиша_Запуск_24_12_ВЖВД600К.jpg</code> — главная афиша запуска</li>
-      <li><code>10_Видео_Анонс_ВЖВД600К.mp4</code> — вертикальный видео-анонс 24 сек (1080×1920)</li>
-      <li><code>QR_Анкета_ВЖВД600К.png</code> — QR-код на анкету (для печати в офисах)</li>
-      <li><code>01_Положение_о_конкурсе_ВЖВД_2027.docx</code> — официальный регламент</li>
-      <li><code>02_Годовая_программа_промоушена_2027_TG_VK_MAX_Reels.docx</code> — промо-программа на год</li>
-      <li><code>06_Продюсерский_гайд_Reels_Промпты_NanoBanana_2027.docx</code> — гайд по роликам и промптам</li>
-      <li><code>07_Контент_Завод_2027_36_постов_12_Reels_12_промптов.docx</code> — готовые тексты на год</li>
-      <li><code>08_Контент_План_ВЖВД_2027.xlsx</code> — контент-план на 48 недель</li>
-      <li><code>01_Январь_ВЖВД_2027.png … 12_Декабрь_ВЖВД_2027.png</code> — 12 брендированных афиш на каждый месяц</li>
+      <li><a href="./конкурс/00_Афиша_Запуск_24_12_ВЖВД600К.jpg" target="_blank">Главная афиша запуска</a><span>JPG • 3:4</span></li>
+      <li><a href="./конкурс/10_Видео_Анонс_ВЖВД600К.mp4" target="_blank">Вертикальный видео-анонс (24 сек)</a><span>MP4 • 1080×1920</span></li>
+      <li><a href="./конкурс/QR_Анкета_ВЖВД600К.png" target="_blank">QR-код на анкету (для печати в офисах)</a><span>PNG</span></li>
+      <li><a href="./конкурс/01_Положение_о_конкурсе_ВЖВД_2027.docx" download>Положение о конкурсе (официальный регламент)</a><span>DOCX</span></li>
+      <li><a href="./конкурс/02_Годовая_программа_промоушена_2027_TG_VK_MAX_Reels.docx" download>Годовая программа промоушена (TG / VK / Макс / Reels)</a><span>DOCX</span></li>
+      <li><a href="./конкурс/06_Продюсерский_гайд_Reels_Промпты_NanoBanana_2027.docx" download>Продюсерский гайд по Reels и промптам</a><span>DOCX</span></li>
+      <li><a href="./конкурс/07_Контент_Завод_2027_36_постов_12_Reels_12_промптов.docx" download>Контент-завод: 36 постов и 12 Reels на год</a><span>DOCX</span></li>
+      <li><a href="./конкурс/08_Контент_План_ВЖВД_2027.xlsx" download>Контент-план на 48 недель 2027 года</a><span>XLSX</span></li>
+      <li style="display:block;">
+        <b style="color:var(--text);">12 брендированных афиш на каждый месяц 2027:</b>
+        <div class="months">
+          <a href="./конкурс/01_Январь_ВЖВД_2027.png" target="_blank">Январь</a>
+          <a href="./конкурс/02_Февраль_ВЖВД_2027.png" target="_blank">Февраль</a>
+          <a href="./конкурс/03_Март_ВЖВД_2027.png" target="_blank">Март</a>
+          <a href="./конкурс/04_Апрель_ВЖВД_2027.png" target="_blank">Апрель</a>
+          <a href="./конкурс/05_Май_ВЖВД_2027.png" target="_blank">Май</a>
+          <a href="./конкурс/06_Июнь_ВЖВД_2027.png" target="_blank">Июнь</a>
+          <a href="./конкурс/07_Июль_ВЖВД_2027.png" target="_blank">Июль</a>
+          <a href="./конкурс/08_Август_ВЖВД_2027.png" target="_blank">Август</a>
+          <a href="./конкурс/09_Сентябрь_ВЖВД_2027.png" target="_blank">Сентябрь</a>
+          <a href="./конкурс/10_Октябрь_ВЖВД_2027.png" target="_blank">Октябрь</a>
+          <a href="./конкурс/11_Ноябрь_ВЖВД_2027.png" target="_blank">Ноябрь</a>
+          <a href="./конкурс/12_Декабрь_ВЖВД_2027.png" target="_blank">Декабрь</a>
+        </div>
+      </li>
     </ul>
   </div>
 
