@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Забрать свой инвайт — #ВЖВД600К</title>
+  <style>
+    :root { --bg: #0b1a16; --gold: #ebc66c; --text: #f5f5f5; --muted: #a7b6b0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg); color: var(--text); min-height: 100vh;
+      display: flex; align-items: center; justify-content: center; padding: 20px;
+    }
+    .wrap {
+      width: 100%; max-width: 440px; background: rgba(13,28,24,0.95);
+      border: 1px solid rgba(235,198,108,0.35); border-radius: 20px; padding: 26px 22px; text-align: center;
+    }
+    h1 { font-size: 22px; color: var(--gold); margin-bottom: 8px; text-transform: uppercase; }
+    p { font-size: 13px; color: var(--muted); margin-bottom: 18px; line-height: 1.4; }
+    input {
+      width: 100%; padding: 13px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(255,255,255,0.05); color: #fff; font-size: 15px; outline: none; margin-bottom: 12px;
+    }
+    button {
+      width: 100%; padding: 14px; border: none; border-radius: 12px; background: var(--gold);
+      color: #101815; font-size: 14px; font-weight: 800; text-transform: uppercase; cursor: pointer;
+    }
+    .out {
+      display: none; margin-top: 16px; padding: 12px; border-radius: 12px;
+      background: rgba(235,198,108,0.1); border: 1px solid var(--gold); word-break: break-all; font-size: 13px;
+    }
+    .copied { color: #7ef29d; font-size: 12px; margin-top: 8px; display: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Твой личный инвайт #ВЖВД600К</h1>
+    <p>Введи свою фамилию и имя — получишь личную ссылку. Все, кто оставит заявку по ней, автоматически закрепятся за тобой в таблице.</p>
+    <input id="agentName" type="text" placeholder="Например: Иванов Алексей" />
+    <button id="genBtn">Получить и скопировать ссылку</button>
+    <div id="out" class="out"></div>
+    <div id="copied" class="copied">Ссылка скопирована! Можно постить в VK, TG и сторис.</div>
+  </div>
+  <script>
+    const BASE_URL = "https://rucyno.github.io/SMM_VJVD/";
+    document.getElementById("genBtn").addEventListener("click", () => {
+      const name = document.getElementById("agentName").value.trim();
+      if (!name) return alert("Введи фамилию и имя");
+      const url = `${BASE_URL}?ref=${encodeURIComponent(name)}`;
+      const out = document.getElementById("out");
+      out.textContent = url;
+      out.style.display = "block";
+      navigator.clipboard?.writeText(url);
+      document.getElementById("copied").style.display = "block";
+    });
+  </script>
+</body>
+</html>

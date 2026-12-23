@@ -1,1 +1,5 @@
 .env
+
+*.mov
+579FB412-*.jpeg
+assets/

@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Гонка на 600 000 ₽ в 2027 — АН «Время жить в ДОМе»</title>
+  <style>
+    :root {
+      --bg: #0b1a16;
+      --card: rgba(255, 255, 255, 0.04);
+      --border: rgba(235, 198, 108, 0.32);
+      --gold: #ebc66c;
+      --gold-dark: #101815;
+      --text: #f5f5f5;
+      --muted: #a7b6b0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at 85% 10%, rgba(235, 198, 108, 0.16), transparent 45%), var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .wrap {
+      width: 100%;
+      max-width: 480px;
+      background: rgba(13, 28, 24, 0.94);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 22px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .brand { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; color: var(--gold); text-transform: uppercase; }
+    .pill { background: var(--gold); color: var(--gold-dark); font-size: 11px; font-weight: 800; padding: 5px 10px; border-radius: 999px; }
+    h1 {
+      font-size: 28px;
+      line-height: 1.15;
+      font-weight: 900;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      text-align: center;
+    }
+    .sub {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.45;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+    .prizes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
+    .prize {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 6px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      font-family: inherit;
+    }
+    .prize:hover, .prize.active {
+      background: rgba(235, 198, 108, 0.18);
+      border-color: var(--gold);
+    }
+    .prize b { display: block; color: var(--gold); font-size: 16px; font-weight: 900; pointer-events: none; }
+    .prize small { display: block; font-size: 10px; color: var(--muted); margin-top: 4px; pointer-events: none; }
+    .reveal-box {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows 0.35s ease, opacity 0.35s ease, margin-bottom 0.35s ease;
+      margin-bottom: 0;
+    }
+    .reveal-box.open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      margin-bottom: 16px;
+    }
+    .reveal-inner { overflow: hidden; }
+    .prize-desc {
+      background: rgba(235, 198, 108, 0.1);
+      border: 1px solid rgba(235, 198, 108, 0.35);
+      border-radius: 12px;
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--text);
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+    .perks {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+    .perks-title {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      margin-bottom: 10px;
+      text-align: center;
+    }
+    .perks ul { list-style: none; display: grid; gap: 8px; }
+    .perks li {
+      font-size: 13px;
+      line-height: 1.38;
+      color: #e4ece8;
+      padding-left: 18px;
+      position: relative;
+    }
+    .perks li::before {
+      content: "✦";
+      color: var(--gold);
+      position: absolute;
+      left: 0;
+      top: 0;
+      font-size: 11px;
+    }
+    label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; margin-top: 14px; }
+    input, select {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.05);
+      color: var(--text);
+      font-size: 15px;
+      outline: none;
+    }
+    .phone-wrap {
+      display: flex;
+      align-items: center;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.05);
+      overflow: hidden;
+    }
+    .phone-wrap:focus-within { border-color: var(--gold); }
+    .phone-prefix {
+      padding: 13px 10px 13px 14px;
+      color: var(--gold);
+      font-size: 15px;
+      font-weight: 700;
+      user-select: none;
+      white-space: nowrap;
+    }
+    .phone-wrap input {
+      border: none;
+      background: transparent;
+      padding: 13px 14px 13px 4px;
+      border-radius: 0;
+    }
+    .phone-wrap input:focus { border: none; }
+    select option { background: #0e201b; color: #fff; }
+    button[type="submit"] {
+      width: 100%;
+      margin-top: 22px;
+      padding: 15px;
+      border: none;
+      border-radius: 12px;
+      background: var(--gold);
+      color: var(--gold-dark);
+      font-size: 15px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      transition: filter 0.15s ease;
+    }
+    button[type="submit"]:hover { filter: brightness(1.06); }
+    button[type="submit"]:disabled { opacity: 0.6; cursor: wait; }
+    .note { text-align: center; font-size: 12px; color: var(--muted); margin-top: 12px; line-height: 1.4; }
+    .done {
+      display: none;
+      text-align: center;
+      padding: 28px 10px;
+    }
+    .done h2 { color: var(--gold); font-size: 22px; margin-bottom: 10px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div class="brand">АН «Время жить в ДОМе»</div>
+      <div class="pill">#ВЖВД600К</div>
+    </div>
+
+    <div id="form-block">
+      <h1>Гонка на 600 000 ₽ в 2027</h1>
+      <p class="sub">Присоединяйся к нашей команде и стань участником годового марафона с денежными призами.</p>
+
+      <div class="prizes">
+        <button type="button" class="prize" onclick="togglePrize(this, '300 000 ₽ — продажа готовых домов от ИП Логинов или заключение с ним договора подряда. Главный приз за лидерство в самом доходном сегменте агентства.')">
+          <b>300 000 ₽</b>
+          <small>подробнее ▾</small>
+        </button>
+        <button type="button" class="prize" onclick="togglePrize(this, '200 000 ₽ — забирает тот, кто принесёт самый большой суммарный вал за весь период марафона. Никаких потолков — чем крупнее твои сделки, тем ближе приз.')">
+          <b>200 000 ₽</b>
+          <small>подробнее ▾</small>
+        </button>
+        <button type="button" class="prize" onclick="togglePrize(this, '100 000 ₽ — забирает лидер по количеству проведённых сделок с валом от 100 000 ₽. Награда для тех, кто держит темп и закрывает клиентов стабильно каждый месяц.')">
+          <b>100 000 ₽</b>
+          <small>подробнее ▾</small>
+        </button>
+      </div>
+
+      <div id="revealBox" class="reveal-box">
+        <div class="reveal-inner">
+          <div id="prizeDesc" class="prize-desc"></div>
+          <div class="perks">
+            <div class="perks-title">Что ты получаешь в команде ВЖВД</div>
+            <ul>
+              <li><b>Сильнейший бэк-офис:</b> профессиональный юрист, ипотечный брокер и опытные наставники. Играем в одной команде на высший результат — у нас становятся сильными агентами полного цикла.</li>
+              <li><b>Высокие комиссии и выплаты в день сделки:</b> зарабатываешь достойно и получаешь свои деньги сразу, без задержек.</li>
+              <li><b>Свой сильный продукт:</b> готовые и строящиеся дома (ИП Логинов / ВЖВД) с повышенным процентом для своих.</li>
+              <li><b>Честный рейтинг и 600 000 ₽ на кону:</b> открытое Табло Лидеров каждый месяц — шансы равны у всех.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <form id="hrForm">
+        <label for="name">Ваше имя</label>
+        <input id="name" type="text" placeholder="Например, Алексей" required />
+
+        <label for="phone">Телефон</label>
+        <div class="phone-wrap">
+          <span class="phone-prefix">+7</span>
+          <input id="phone" type="tel" placeholder="(999) 000-00-00" maxlength="15" inputmode="numeric" required />
+        </div>
+
+        <label for="exp">Кто вы сейчас?</label>
+        <select id="exp">
+          <option value="Акула продаж">Акула продаж</option>
+          <option value="Амбициозный новичок">Амбициозный новичок</option>
+        </select>
+
+        <button id="submitBtn" type="submit">Обсудить условия</button>
+        <div class="note">Подробности и условия — на встрече • Пенза</div>
+      </form>
+    </div>
+
+    <div id="done-block" class="done">
+      <h2>Заявка принята!</h2>
+      <p class="sub">Мы получили ваши контакты и свяжемся с вами в ближайшее время. Подробности и условия марафона обсудим на встрече.</p>
+    </div>
+  </div>
+
+  <script>
+    const WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbx0UWoPe-AH1eoyFvsSV-7g_V5Yhb1_Rr-nEl97Kdxz9lubQ5sKXj3C2WU4GUZhRgo/exec";
+
+    // 1. Раскрывающееся описание призов + блок преимуществ по клику
+    let activePrizeBtn = null;
+    function togglePrize(btn, text) {
+      const box = document.getElementById("revealBox");
+      const desc = document.getElementById("prizeDesc");
+      if (activePrizeBtn === btn) {
+        btn.classList.remove("active");
+        box.classList.remove("open");
+        activePrizeBtn = null;
+      } else {
+        document.querySelectorAll(".prize").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        desc.textContent = text;
+        box.classList.add("open");
+        activePrizeBtn = btn;
+      }
+    }
+
+    // 2. Автозахват реферальной метки (?ref=Иванов) с защитой для file://
+    const params = new URLSearchParams(window.location.search);
+    let savedRef = "";
+    try {
+      savedRef = localStorage.getItem("vjvd_ref") || "";
+      if (params.get("ref")) localStorage.setItem("vjvd_ref", params.get("ref"));
+    } catch (e) {}
+    const ref = params.get("ref") || savedRef || "Прямой переход";
+
+    // 3. Автоматическая маска 10 цифр после забетонированного +7
+    const phoneInput = document.getElementById("phone");
+    function formatPhone10(val) {
+      let digits = val.replace(/\D/g, "");
+      if (digits.length === 11 && (digits.startsWith("7") || digits.startsWith("8"))) {
+        digits = digits.slice(1);
+      }
+      digits = digits.slice(0, 10);
+      let res = "";
+      if (digits.length > 0) res += "(" + digits.slice(0, 3);
+      if (digits.length > 3) res += ") " + digits.slice(3, 6);
+      if (digits.length > 6) res += "-" + digits.slice(6, 8);
+      if (digits.length > 8) res += "-" + digits.slice(8, 10);
+      return res;
+    }
+    phoneInput.addEventListener("input", (e) => {
+      e.target.value = formatPhone10(e.target.value);
+    });
+
+    // 4. Динамическая кнопка
+    const expSelect = document.getElementById("exp");
+    const submitBtn = document.getElementById("submitBtn");
+    expSelect.addEventListener("change", () => {
+      submitBtn.textContent =
+        expSelect.value === "Акула продаж"
+          ? "Обсудить условия"
+          : "Записаться на собеседование";
+    });
+
+    // 5. Отправка заявки
+    document.getElementById("hrForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const digits = phoneInput.value.replace(/\D/g, "");
+      if (digits.length < 10) {
+        alert("Введите номер телефона полностью (10 цифр).");
+        phoneInput.focus();
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Отправляем...";
+
+      const payload = {
+        timestamp: new Date().toLocaleString("ru-RU", { timeZone: "Europe/Moscow" }),
+        name: document.getElementById("name").value.trim(),
+        phone: "'+7 " + phoneInput.value,
+        level: expSelect.value,
+        referrer: ref
+      };
+
+      try {
+        if (WEBHOOK_URL !== "ВСТАВЬТЕ_URL_GOOGLE_APPS_SCRIPT") {
+          await fetch(WEBHOOK_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload)
+          });
+        }
+      } catch (err) {
+        console.error(err);
+      }
+
+      document.getElementById("form-block").style.display = "none";
+      document.getElementById("done-block").style.display = "block";
+    });
+  </script>
+</body>
+</html>
